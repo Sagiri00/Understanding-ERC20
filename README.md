@@ -1,66 +1,29 @@
-## Foundry
+# Foundry ERC-20 Token (`OurToken`)
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A standard ERC-20 token smart contract built, deployed, and tested with **Solidity** and **Foundry**, following the Cyfrin Updraft Foundry Fundamentals curriculum.
 
-Foundry consists of:
+## Overview
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- **`OurToken.sol`**: An ERC-20 token implementation built on OpenZeppelin's audited `ERC20` standard, minting an initial supply to the deployer upon construction.
+- **`DeployOurToken.s.sol`**: Automated Foundry deployment script configuring the initial token supply (`1000 ether`).
+- **`OurTokenTest.t.sol`**: Unit test suite verifying initial token balances, transfers, allowances, and `transferFrom` behavior.
 
-## Documentation
+## Tech Stack
 
-https://book.getfoundry.sh/
+- **Solidity** (`^0.8.18`)
+- **Foundry** (`forge`, `anvil`, `cast`)
+- **OpenZeppelin Contracts**
 
-## Usage
+## Quickstart
 
-### Build
+### Prerequisites
 
-```shell
-$ forge build
-```
+- [Git](https://git-scm.com/)
+- [Foundry](https://book.getfoundry.sh/getting-started/installation)
 
-### Test
+### Installation
 
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+```bash
+git clone https://github.com/Sagiri00/Understanding-ERC20.git
+cd Understanding-ERC20
+forge install
